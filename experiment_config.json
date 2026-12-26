@@ -1,0 +1,61 @@
+{
+  "dataset": "Breast Cancer Wisconsin (Diagnostic), sklearn",
+  "model": "MLP 30-32-2",
+  "global_train_test": "80/20",
+  "default_profile": "paper",
+  "default_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "methods": [
+    "centralized",
+    "local_only",
+    "fedavg",
+    "fedprox",
+    "framework_profile"
+  ],
+  "alphas": [
+    100.0,
+    10.0,
+    1.0,
+    0.1
+  ],
+  "dropouts": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4
+  ],
+  "connectivity": [
+    "ideal",
+    "moderate",
+    "poor",
+    "intermittent",
+    "severe"
+  ],
+  "rounds": 50,
+  "local_epochs": 2,
+  "learning_rate": 0.03,
+  "fedprox_mu": 0.01,
+  "clients": 10,
+  "noise_note": "Gaussian update noise is utility stress testing only; no epsilon/delta guarantee.",
+  "connectivity_note": "Synthetic synchronous stress test only. Cumulative modelled latency proxy = sum over rounds of base_latency_ms * (1 + synthetic_delay_event_count_in_round). Configured bandwidth is not used in this formula. Communication bytes count model-parameter payload only, excluding protocol/network overhead. No measured network traces or transfer-time estimates are produced.",
+  "framework_note": "framework_profile uses FedProx as an operational profile; it is not a novel optimizer.",
+  "asynchronous_fl_implemented": false,
+  "delayed_delivery_event_note": "The delayed_delivery_events counter records synthetic delay flags only. Updates are aggregated in the same synchronous round; no queue, model-version tracking, staleness calculation, or asynchronous update processing is implemented.",
+  "topology": "flat_client_to_central_server",
+  "hierarchical_aggregation_implemented": false,
+  "topology_note": "No regional/intermediate aggregators or multi-level aggregation are implemented; the three-tier architecture is conceptual only.",
+  "secure_aggregation_implemented": false,
+  "secure_aggregation_note": "Ordinary flat server-side aggregation is used. No cryptographic masking, key exchange, secure-sum protocol, threat-model evaluation, or secure-aggregation guarantee is implemented.",
+  "consent_governance_workflow_implemented": false,
+  "consent_governance_note": "No consent registry/capture, notice, purpose-binding enforcement, authorisation check, withdrawal handling, retention/deletion enforcement, or audit log is implemented. Governance metrics are not measured.",
+  "governance_metrics_measured": false,
+  "latency_proxy_formula": "sum_r(base_latency_ms * (1 + delayed_delivery_events_r))",
+  "bandwidth_used_to_calculate_latency": false,
+  "communication_byte_scope": "Model parameter payload bytes only; protocol headers, retransmissions, encryption, and other network overhead excluded."
+}

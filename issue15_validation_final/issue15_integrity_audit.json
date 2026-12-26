@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "core_rows_1280": true,
+    "eight_methods": true,
+    "all_10_seeds_per_condition": true,
+    "no_duplicate_run_keys": true,
+    "sixteen_conditions": true,
+    "all_generated_updates_delivered": true,
+    "BDF_debt_bounded": true,
+    "RAAA_synchronous_no_staleness": true,
+    "partition_rows_80": true,
+    "all_10_clients_retained": true,
+    "train_test_coverage_complete": true,
+    "all_client_test_shards_have_both_classes": true,
+    "sensitivity_rows_100": true,
+    "core_paired_tests_448": true,
+    "ablation_tests_128": true,
+    "sensitivity_tests_32": true,
+    "no_core_comparison_significant_after_holm": true,
+    "no_ablation_comparison_significant_after_holm": true,
+    "no_sensitivity_comparison_significant_after_holm": true
+  },
+  "passed": 19,
+  "total": 19,
+  "status": "PASS"
+}

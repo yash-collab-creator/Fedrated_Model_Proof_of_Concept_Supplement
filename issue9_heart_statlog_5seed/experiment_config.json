@@ -1,0 +1,79 @@
+{
+  "profile": "paper",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "methods": [
+    "centralized",
+    "local_only",
+    "fedavg",
+    "fedprox"
+  ],
+  "alphas": [
+    0.1,
+    100.0
+  ],
+  "dropouts": [
+    0.0
+  ],
+  "connectivity": {
+    "ideal": {
+      "name": "ideal",
+      "bandwidth_kbps": 10000,
+      "latency_ms": 20,
+      "availability": 1.0,
+      "stale_probability": 0.0
+    },
+    "moderate": {
+      "name": "moderate",
+      "bandwidth_kbps": 2000,
+      "latency_ms": 100,
+      "availability": 0.9,
+      "stale_probability": 0.05
+    },
+    "poor": {
+      "name": "poor",
+      "bandwidth_kbps": 512,
+      "latency_ms": 300,
+      "availability": 0.8,
+      "stale_probability": 0.1
+    },
+    "intermittent": {
+      "name": "intermittent",
+      "bandwidth_kbps": 128,
+      "latency_ms": 800,
+      "availability": 0.6,
+      "stale_probability": 0.25
+    },
+    "severe": {
+      "name": "severe",
+      "bandwidth_kbps": 64,
+      "latency_ms": 1500,
+      "availability": 0.5,
+      "stale_probability": 0.4
+    }
+  },
+  "noise_std": [
+    0.0
+  ],
+  "rounds": 50,
+  "local_epochs": 2,
+  "learning_rate": 0.03,
+  "fedprox_mu": 0.01,
+  "clients": 5,
+  "dataset": "heart_statlog",
+  "heart_data_file": "heart_statlog_10seed/heart.dat",
+  "dataset_source": "UCI Statlog (Heart), repository id 145, 270 rows, 13 source predictors; local heart.dat or ucimlrepo fetch",
+  "model": "MLP input-dimension-32-2 (input dimension determined independently per dataset)",
+  "heart_statlog_preprocessing": "one-hot encode nominal/binary predictors; standardize using global training split only; target 1=absence/2=presence mapped to 0/1",
+  "partition_protocol": "Stratified global 80/20 split first. Every global training record is allocated exactly once to a client using class-wise Dirichlet partitioning; undersized allocations are resampled rather than dropped. The held-out global test set is allocated disjointly to client test shards in proportion to each client's training class distribution. Global and per-client evaluations use the same untouched held-out test records.",
+  "client_evaluation": "Global model is evaluated on the complete global test set and on each disjoint client test shard; mean/worst client Macro-F1 use fixed labels [0,1] and zero_division=0. Local-only models use their own client training shard and corresponding held-out client test shard.",
+  "client_count_policy": "Default 10 clients for Breast Cancer and 5 clients for the smaller Statlog Heart benchmark; override with --clients if justified and report client test support.",
+  "privacy_note": "Gaussian update noise is utility stress testing only; no epsilon/delta DP guarantee.",
+  "connectivity_note": "Synthetic synchronous stress test only. Cumulative modelled latency proxy = sum over rounds of base_latency_ms * (1 + synthetic_delay_event_count_in_round). Configured bandwidth is not used in this formula. Communication bytes count model-parameter payload only, excluding protocol/network overhead. No measured network traces or transfer-time estimates are produced.",
+  "framework_note": "framework_profile = FedProx operational profile with resilience stress settings; not a novel optimizer."
+}

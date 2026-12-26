@@ -1,0 +1,9 @@
+{
+  "quantity_name": "cumulative_modelled_latency_proxy_seconds",
+  "per_round_formula": "base_latency_ms * (1 + delayed_delivery_event_count_in_round)",
+  "cumulative_formula": "sum(per_round_formula over configured communication rounds) / 1000",
+  "bandwidth_used": false,
+  "interpretation": "Synthetic simulator proxy only; not measured network latency, transfer duration, or bandwidth-derived completion time.",
+  "communication_volume": "Model parameter payload bytes uploaded and broadcast only; excludes protocol headers, retransmissions, encryption, connection setup, and other network overhead.",
+  "asynchronous_updates": false
+}

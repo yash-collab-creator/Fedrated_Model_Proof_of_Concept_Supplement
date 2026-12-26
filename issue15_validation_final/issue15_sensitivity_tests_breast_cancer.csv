@@ -1,0 +1,17 @@
+dataset,comparison,metric,n_pairs,mean_difference,sd_difference,bootstrap_ci95_low,bootstrap_ci95_high,paired_t,paired_t_p,wilcoxon_stat,wilcoxon_p,holm_p_wilcoxon_by_metric
+breast_cancer,low_debt_strength - pilot_default,global_macro_f1,10,0.0,0.0,0.0,0.0,,,0.0,1.0,1.0
+breast_cancer,low_debt_strength - pilot_default,mean_client_macro_f1,10,0.0,0.0,0.0,0.0,,,0.0,1.0,1.0
+breast_cancer,low_debt_strength - pilot_default,worst_client_macro_f1,10,0.0,0.0,0.0,0.0,,,0.0,1.0,1.0
+breast_cancer,low_debt_strength - pilot_default,influence_l1_from_uniform,10,0.0029405862607449263,0.010225483757399106,-0.0030082836401130082,0.00913010329378518,0.9093897619682861,0.38684959475177927,18.0,0.375,0.75
+breast_cancer,slow_freshness_decay - pilot_default,global_macro_f1,10,0.000924913008246342,0.0029248317435765386,0.0,0.002774739024739026,1.0000000000000002,0.3434363961379133,0.0,1.0,1.0
+breast_cancer,slow_freshness_decay - pilot_default,mean_client_macro_f1,10,0.0012173913043478368,0.003849729325422409,0.0,0.0036521739130435105,1.0,0.3434363961379136,0.0,1.0,1.0
+breast_cancer,slow_freshness_decay - pilot_default,worst_client_macro_f1,10,0.0,0.0,0.0,0.0,,,0.0,1.0,1.0
+breast_cancer,slow_freshness_decay - pilot_default,influence_l1_from_uniform,10,0.013298853731640397,0.0243057774072128,-0.002100305624617848,0.02672732145602824,1.7302334073434529,0.11764194383709081,12.0,0.130859375,0.392578125
+breast_cancer,fast_freshness_decay - pilot_default,global_macro_f1,10,0.0009090219663547394,0.0028745798568059248,0.0,0.0027270658990642183,0.9999999999999998,0.34343639613791355,0.0,1.0,1.0
+breast_cancer,fast_freshness_decay - pilot_default,mean_client_macro_f1,10,0.001018062397372732,0.003219395975869254,0.0,0.0030541871921181962,1.0,0.3434363961379136,0.0,1.0,1.0
+breast_cancer,fast_freshness_decay - pilot_default,worst_client_macro_f1,10,0.0,0.0,0.0,0.0,,,0.0,1.0,1.0
+breast_cancer,fast_freshness_decay - pilot_default,influence_l1_from_uniform,10,-0.0274501212322243,0.029643896637265375,-0.044749577665864994,-0.008477892069953488,-2.9282555597786715,0.01680461786429466,6.0,0.02734375,0.109375
+breast_cancer,high_debt_strength - pilot_default,global_macro_f1,10,0.000924913008246342,0.0029248317435765386,0.0,0.002774739024739026,1.0000000000000002,0.3434363961379133,0.0,1.0,1.0
+breast_cancer,high_debt_strength - pilot_default,mean_client_macro_f1,10,0.0012173913043478368,0.003849729325422409,0.0,0.0036521739130435105,1.0,0.3434363961379136,0.0,1.0,1.0
+breast_cancer,high_debt_strength - pilot_default,worst_client_macro_f1,10,0.0,0.0,0.0,0.0,,,0.0,1.0,1.0
+breast_cancer,high_debt_strength - pilot_default,influence_l1_from_uniform,10,-0.0021495648851284632,0.011132410599788856,-0.00887402000583723,0.004108097058699024,-0.6106063870347248,0.5565636174793265,20.0,0.4921875,0.75

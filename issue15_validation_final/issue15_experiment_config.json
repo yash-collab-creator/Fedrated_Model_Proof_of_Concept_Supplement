@@ -1,0 +1,50 @@
+{
+  "study": "Issue 15 rigorous validation of bounded debt-freshness aggregation",
+  "datasets": ["breast_cancer", "heart_statlog"],
+  "dirichlet_alpha": [0.1, 0.5, 1.0, 10.0],
+  "connectivity_scenarios": {
+    "intermittent": {"availability_probability": 0.60, "maximum_delay_rounds": 3},
+    "severe": {"availability_probability": 0.50, "maximum_delay_rounds": 4}
+  },
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "clients": 10,
+  "rounds": 25,
+  "local_epochs": 2,
+  "learning_rate": 0.03,
+  "methods": [
+    "fedavg_available",
+    "freshness_only",
+    "debt_only",
+    "bdf_combined",
+    "participation_history",
+    "reliability_aware",
+    "participation_fair_selection",
+    "raaa_reference"
+  ],
+  "bdf_parameters": {"lambda_b": 0.75, "gamma_s": 0.45, "d_max": 2.0, "max_weight_ratio": 3.0},
+  "sensitivity": {
+    "dataset_alpha": 0.5,
+    "scenario": "severe",
+    "lambda_gamma_settings": [
+      [0.25, 0.45],
+      [0.75, 0.15],
+      [0.75, 0.45],
+      [0.75, 0.80],
+      [1.50, 0.45]
+    ],
+    "seeds": 10
+  },
+  "statistical_tests": {
+    "paired_tests": ["Wilcoxon signed-rank", "paired t-test"],
+    "paired_bootstrap_resamples": 2000,
+    "confidence_level": 0.95,
+    "multiple_testing": "Holm correction"
+  },
+  "important_scope": [
+    "Synthetic availability and delay traces, not measured rural network traces",
+    "All generated updates are eventually delivered after queue flushing",
+    "Participation-fair selection and participation-history weighting are transparent reference heuristics, not exact published algorithm reproductions",
+    "RAAA reference implements reported scoring formula adapted to tabular MLP benchmark; it does not reproduce the published ECG study or its privacy claims",
+    "No formal differential privacy, secure aggregation, consent enforcement, clinical validation, or production network stack is implemented"
+  ]
+}

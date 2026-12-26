@@ -1,0 +1,49 @@
+{
+  "scope": "Re-analysis of the new Issue 9 baseline runs; not a rerun of the legacy broad stress grid.",
+  "protocol": "Stratified global 80/20 split; class-wise Dirichlet partition of all global training records; independent disjoint allocation of all global test records to client test shards; no client dropped; fixed two-class Macro-F1.",
+  "datasets": {
+    "breast_cancer": {
+      "seeds": 5,
+      "clients": 10,
+      "methods": 4,
+      "alpha": [
+        0.1
+      ],
+      "rounds": 50
+    },
+    "heart_statlog": {
+      "seeds": 5,
+      "clients": 5,
+      "methods": 4,
+      "alpha": [
+        0.1,
+        100.0
+      ],
+      "rounds": 50
+    }
+  },
+  "raw_record_checks": [
+    {
+      "dataset": "breast_cancer",
+      "raw_rows": 20,
+      "expected_rows": 20,
+      "unique_seed_method_alpha": 20,
+      "complete_seed_panel": true
+    },
+    {
+      "dataset": "heart_statlog",
+      "raw_rows": 40,
+      "expected_rows": 40,
+      "unique_seed_method_alpha": 40,
+      "complete_seed_panel": true
+    }
+  ],
+  "partition_checks_passed": true,
+  "important_interpretation": "Five-seed comparisons are exploratory. Client test shards are disjoint subsets of the global held-out test set and each contains both classes with at least eight observations where dataset/client arithmetic permits. Paired seed is the inferential unit; clients and test rows are not independent replicates.",
+  "limitations": [
+    "The five-seed Heart rerun and five-seed Breast Cancer rerun supersede the earlier ten-seed baseline tables because the partition/evaluation protocol changed.",
+    "The earlier five-seed dropout/connectivity/noise stress grid has not been rerun under the Issue 9 protocol and remains legacy exploratory evidence; do not combine it with the new baseline metrics.",
+    "The new client-level metrics are calculated on small synthetic client test shards; they are not estimates of real healthcare-site performance.",
+    "No patient-level or clinical inference is justified."
+  ]
+}

@@ -1,0 +1,7 @@
+dataset,alpha,comparison,metric,n_pairs,mean_paired_difference,paired_t_p,wilcoxon_p,paired_t_p_holm,wilcoxon_p_holm
+breast_cancer,0.1,FedAvg_vs_Centralised_global_MacroF1,test_macro_f1,5,-0.0018545974397260467,0.37390096630005887,1.0,1.0,1.0
+breast_cancer,0.1,FedAvg_vs_LocalOnly_mean_client_F1,mean_client_f1,5,0.49128904164964765,0.00011981246449438416,0.0625,0.00035943739348315247,0.1875
+heart_statlog,0.1,FedAvg_vs_Centralised_global_MacroF1,test_macro_f1,5,-0.008120766168545134,0.37673880426706385,0.625,1.0,1.0
+heart_statlog,0.1,FedAvg_vs_LocalOnly_mean_client_F1,mean_client_f1,5,0.364114406895508,0.004370064395251465,0.0625,0.006050712272395784,0.1875
+heart_statlog,100.0,FedAvg_vs_Centralised_global_MacroF1,test_macro_f1,5,0.0,1.0,1.0,1.0,1.0
+heart_statlog,100.0,FedAvg_vs_LocalOnly_mean_client_F1,mean_client_f1,5,0.34245833148619526,0.003025356136197892,0.0625,0.006050712272395784,0.1875

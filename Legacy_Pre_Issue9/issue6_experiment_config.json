@@ -1,0 +1,59 @@
+{
+  "purpose": "Issue 6 controlled FedAvg/FedProx comparison",
+  "datasets": [
+    "Breast Cancer Wisconsin (Diagnostic)",
+    "UCI Statlog (Heart)"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "alphas": [
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "local_epochs": [
+    1,
+    2,
+    5
+  ],
+  "fedprox_mu_values": [
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "methods": [
+    "fedavg",
+    "fedprox"
+  ],
+  "rounds": 50,
+  "clients": 10,
+  "learning_rate": 0.03,
+  "dropout": 0.0,
+  "connectivity": "ideal",
+  "update_noise_std": 0.0,
+  "paired_design": "Same dataset, alpha, local epochs and seed for FedAvg and every FedProx coefficient. Each run resets RNG to the same seed, yielding matched split, partition and initialization.",
+  "primary_metric": "Global held-out test Macro-F1",
+  "secondary_metrics": [
+    "test_accuracy",
+    "mean_client_f1",
+    "worst_client_f1"
+  ],
+  "statistical_tests": "Paired Wilcoxon signed-rank and paired t-test; bootstrap 95% CI for mean paired difference; Holm adjustment of Wilcoxon p-values separately per metric.",
+  "caveat": "Hyperparameter grid is exploratory; no FedProx superiority is assumed. Test-set-based selection must be avoided; report the grid transparently and treat any selected setting as exploratory unless selected on validation data.",
+  "partition_note": "The simulator requests up to ten clients and excludes allocations with fewer than four records; retained client counts vary and are reported in each raw run.",
+  "client_split_note": "Preserves the original 25% local test split. Stratification is used only when both local train and test subsets can contain all classes; otherwise a deterministic unstratified split avoids a small-client stratification error.",
+  "total_final_runs": 1200,
+  "evaluation_note": "Final-only metric evaluation was used for efficiency. Representative configurations were cross-checked against the full round-by-round simulator and matched exactly."
+}

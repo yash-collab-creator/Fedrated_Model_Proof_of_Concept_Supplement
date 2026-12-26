@@ -1,0 +1,5 @@
+dataset,method,alpha,dropout,noise_std,connectivity,n_seeds,test_accuracy_mean,test_accuracy_std,test_macro_f1_mean,test_macro_f1_std,mean_client_f1_mean,mean_client_f1_std,worst_client_f1_mean,worst_client_f1_std,total_communication_bytes_mean,total_communication_bytes_std,total_modelled_latency_proxy_ms_mean,total_modelled_latency_proxy_ms_std,delayed_delivery_events_total_mean,delayed_delivery_events_total_std
+breast_cancer,centralized,0.1,0.0,0.0,ideal,5,0.9543859649122807,0.011437197202109907,0.950519166883318,0.012208766476629693,,,,,,,,,0.0,0.0
+breast_cancer,fedavg,0.1,0.0,0.0,ideal,5,0.9526315789473683,0.010001538816659097,0.9486645694435918,0.010650487869234377,0.9207646339096265,0.01967787564301073,0.7410407239819005,0.05611124282188155,4232000.0,0.0,1000.0,0.0,0.0,0.0
+breast_cancer,fedprox,0.1,0.0,0.0,ideal,5,0.9526315789473683,0.010001538816659097,0.9486645694435918,0.010650487869234377,0.9207646339096265,0.01967787564301073,0.7410407239819005,0.05611124282188155,4232000.0,0.0,1000.0,0.0,0.0,0.0
+breast_cancer,local_only,0.1,0.0,0.0,ideal,5,,,,,0.4294755922599788,0.07009463667401208,0.18926767676767678,0.05787017141073848,,,,,0.0,0.0
